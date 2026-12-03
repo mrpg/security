@@ -16,7 +16,7 @@ Key ID `0x1636BA9B`. Fingerprint `A09A92FC5015EE861A7098511999861C1636BA9B`.
 
 ## OpenPGP v6 key
 
-Fingerprint `C1E8235A94BE2427043C08EEF79F9481E44A587ACC5B0D2631BE34C3A8B949BC`. I am currently experimenting with this key; most users should keep using `0x1636BA9B` for now.
+Fingerprint `C1E8235A94BE2427043C08EEF79F9481E44A587ACC5B0D2631BE34C3A8B949BC`. You are free to keep using `0x1636BA9B` as we wait for software support to improve.
 
 | File | Contents |
 | --- | --- |
