@@ -7,12 +7,19 @@ fail() { FAIL=$((FAIL+1)); echo "FAIL: $1" >&2; }
 
 FP="A09A92FC5015EE861A7098511999861C1636BA9B"
 KEYID="1636BA9B"
+V6_FP="C1E8235A94BE2427043C08EEF79F9481E44A587ACC5B0D2631BE34C3A8B949BC"
+V6_SUBKEY_FPS=(
+    "16F09DFA1C476DD789110246897EDABD229CFA62190F228E7049BB083A4E17A7" # authentication
+    "0D9C2EB82917E7326E28ACAD94DF4589B950F15BC5F7DFB2142B06FFDBB5EE5B" # signing
+    "8F09F4EC98C5206D9C36892A752354BF6EF6F5124519FDCCF5626D7B10A95F9F" # encryption
+)
 
 # --- Prerequisites ---
-for bin in gpg botan; do
+for bin in gpg botan python3; do
     command -v "$bin" >/dev/null 2>&1 || { fail "$bin not in PATH"; exit 1; }
 done
-ok "gpg and botan available"
+python3 -I -c "import botan3" 2>/dev/null || { fail "python3-botan not installed"; exit 1; }
+ok "gpg, botan, python3 and python3-botan available"
 
 # --- Submodules ---
 git submodule status --recursive | while read -r line; do
@@ -25,6 +32,7 @@ ok "all submodules initialized"
 
 # --- Required files exist ---
 for f in 1636BA9B.asc 1636BA9B.bin 1636BA9B.asc.botansigh \
+         C1E8235A94BE2427.asc verify_v6.py \
          slhdsa-2026.pem slhdsa-2026.pem.sig \
          archive/1636BA9B-compat.asc archive/1636BA9B.asc.botansig \
          archive/dilithium-2026.pem archive/dilithium-2026.pem.sig; do
@@ -116,6 +124,14 @@ if botan verify --hash="" slhdsa-2026.pem 1636BA9B.asc 1636BA9B.asc.botansigh 2>
     ok "SLH-DSA signature over 1636BA9B.asc valid"
 else
     fail "SLH-DSA signature over 1636BA9B.asc INVALID"
+fi
+
+# --- OpenPGP v6 key: fingerprint, self-signatures, certification by 0x1636BA9B ---
+if python3 -I verify_v6.py C1E8235A94BE2427.asc "$V6_FP" 1636BA9B.asc "$FP" \
+    "${V6_SUBKEY_FPS[@]}"; then
+    ok "C1E8235A94BE2427.asc verified, including certification by $KEYID"
+else
+    fail "C1E8235A94BE2427.asc verification failed"
 fi
 
 # --- Submodule scripts exist and are executable ---

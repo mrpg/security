@@ -36,7 +36,8 @@ This key is for detached file signatures, not encryption.
 | --- | --- |
 | `botan-slhdsa-signing/` | Botan scripts to generate, store, sign with, and verify SLH-DSA keys. Submodule. |
 | `openpgpjs/` | OpenPGP.js, used for browser-based message encryption. Submodule. |
-| `check.sh` | Checks prerequisites, file integrity, GPG and Botan signatures, and submodule state, including the archived files. |
+| `check.sh` | Checks prerequisites, file integrity, GPG and Botan signatures, the OpenPGP v6 key, and submodule state, including the archived files. |
+| `verify_v6.py` | Verifies the OpenPGP v6 key: fingerprint, ML-DSA-87+Ed448 self-signatures, and the certification by `0x1636BA9B`. Needs `python3-botan`. |
 
 ## Archive
 

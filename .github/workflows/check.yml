@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     container: debian:trixie
     steps:
-      - run: apt-get update && apt-get install -y --no-install-recommends botan ca-certificates git gnupg
+      - run: apt-get update && apt-get install -y --no-install-recommends botan ca-certificates git gnupg python3-botan
       - uses: actions/checkout@v5
         with:
           submodules: true
