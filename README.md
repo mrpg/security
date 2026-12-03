@@ -50,6 +50,17 @@ This key is for detached file signatures, not encryption.
 | [`archive/1636BA9B.asc.botansig`](archive/1636BA9B.asc.botansig) | Dilithium signature over the primary GnuPG key. |
 | `archive/botan-dilithium-signing/` | Botan scripts to generate, store, sign with, and verify Dilithium keys. Submodule. |
 
+## Retired keys
+
+The following keys are retired and must not be used. Their secret keys are no longer available.
+
+1. `8821A8E3203B685B9DB62F993DC851A4538AC884`, a RSA-12288 key created 2013-09-06
+2. `E23B09EE06054227C3CE0A8E0004E15C4E12BF79`, a RSA-4096 key created 2014-04-25
+
+Copies of these public keys are not provided, since they are obsolete. Some keyservers may show the second key as revoked in 2017. This is only due to the way revocation certificates work with OpenPGP; the revocation was only submitted in 2026. There is no indication of compromise.
+
+*Note*: Upon request I am able to prove that `8821A8E3203B685B9DB62F993DC851A4538AC884` signed `E23B09EE06054227C3CE0A8E0004E15C4E12BF79`, which signed `A09A92FC5015EE861A7098511999861C1636BA9B`, which in turn signed `C1E8235A94BE2427043C08EEF79F9481E44A587ACC5B0D2631BE34C3A8B949BC`, the most recent OpenPGP v6 key. Therefore, there is an unbroken chain of trust going back to 2013.
+
 ## License
 
 This repository is released under CC0 1.0; see [`LICENSE`](LICENSE).
