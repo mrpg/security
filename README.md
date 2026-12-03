@@ -14,13 +14,13 @@ Key ID `0x1636BA9B`. Fingerprint `A09A92FC5015EE861A7098511999861C1636BA9B`.
 | [`1636BA9B.bin`](1636BA9B.bin) | Binary form of the primary public key. |
 | [`archive/1636BA9B-compat.asc`](archive/1636BA9B-compat.asc) | Compatibility copy without the Kyber/ML-KEM subkeys, for older GnuPG versions. |
 
-## Future OpenPGP v6 key
+## OpenPGP v6 key
 
 Fingerprint `C1E8235A94BE2427043C08EEF79F9481E44A587ACC5B0D2631BE34C3A8B949BC`. I am currently experimenting with this key; most users should keep using `0x1636BA9B` for now.
 
 | File | Contents |
 | --- | --- |
-| [`future/C1E8235A94BE2427.asc`](future/C1E8235A94BE2427.asc) | RFC 9580 v6 public key with RFC 9980 post-quantum hybrid algorithms: ML-DSA-87+Ed448 primary key (certification only), ML-DSA-87+Ed448 signing and authentication subkeys, and an ML-KEM-1024+X448 encryption subkey. The user ID is certified by `0x1636BA9B`. |
+| [`C1E8235A94BE2427.asc`](C1E8235A94BE2427.asc) | RFC 9580 v6 public key with RFC 9980 post-quantum hybrid algorithms: ML-DSA-87+Ed448 primary key (certification only), ML-DSA-87+Ed448 signing and authentication subkeys, and an ML-KEM-1024+X448 encryption subkey. The user ID is certified by `0x1636BA9B`. |
 
 ## Post-quantum signatures
 
