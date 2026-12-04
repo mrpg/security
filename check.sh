@@ -32,7 +32,7 @@ ok "all submodules initialized"
 
 # --- Required files exist ---
 for f in 1636BA9B.asc 1636BA9B.bin 1636BA9B.asc.slhdsa \
-         C1E8235A94BE2427.asc verify_v6.py \
+         C1E8235A94BE2427.asc C1E8235A94BE2427.asc.slhdsa verify_v6.py \
          slhdsa-2026.pem slhdsa-2026.pem.sig \
          archive/1636BA9B-compat.asc; do
     if [ -s "$f" ]; then
@@ -105,12 +105,14 @@ else
     fail "slhdsa-2026.pem.sig GPG verification failed (signer=$signer)"
 fi
 
-# --- SLH-DSA signature over the GnuPG key ---
-if bash slhdsa-cli/verify.sh -q -p slhdsa-2026.pem 1636BA9B.asc.slhdsa; then
-    ok "SLH-DSA signature over 1636BA9B.asc valid"
-else
-    fail "SLH-DSA signature over 1636BA9B.asc INVALID"
-fi
+# --- SLH-DSA signatures over the OpenPGP keys ---
+for signed_key in 1636BA9B.asc C1E8235A94BE2427.asc; do
+    if bash slhdsa-cli/verify.sh -q -p slhdsa-2026.pem "${signed_key}.slhdsa"; then
+        ok "SLH-DSA signature over $signed_key valid"
+    else
+        fail "SLH-DSA signature over $signed_key INVALID"
+    fi
+done
 
 # --- OpenPGP v6 key: fingerprint, self-signatures, certification by 0x1636BA9B ---
 if python3 -I verify_v6.py C1E8235A94BE2427.asc "$V6_FP" 1636BA9B.asc "$FP" \

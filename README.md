@@ -23,6 +23,7 @@ Fingerprint `C1E8235A94BE2427043C08EEF79F9481E44A587ACC5B0D2631BE34C3A8B949BC`. 
 | File | Contents |
 | --- | --- |
 | [`C1E8235A94BE2427.asc`](C1E8235A94BE2427.asc) | RFC 9580 v6 public key with RFC 9980 post-quantum hybrid algorithms: ML-DSA-87+Ed448 primary key (certification only), ML-DSA-87+Ed448 signing and authentication subkeys, and an ML-KEM-1024+X448 encryption subkey. The user ID is certified by `0x1636BA9B`. |
+| [`C1E8235A94BE2427.asc.slhdsa`](C1E8235A94BE2427.asc.slhdsa) | Detached SLH-DSA-SHAKE-256s signature over the armored v6 public key, verifiable with [`slhdsa-2026.pem`](slhdsa-2026.pem). |
 
 ## Post-quantum signatures
 
