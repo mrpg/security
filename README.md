@@ -4,7 +4,7 @@ This repository contains _Dr_ Max Grossmann’s public keys and references to so
 
 Please see [my main security page](https://max.pm/security/) for more information.
 
-## GnuPG key
+## OpenPGP key
 
 Key ID `0x1636BA9B`. Fingerprint `A09A92FC5015EE861A7098511999861C1636BA9B`.
 
@@ -15,6 +15,8 @@ Key ID `0x1636BA9B`. Fingerprint `A09A92FC5015EE861A7098511999861C1636BA9B`.
 | [`archive/1636BA9B-compat.asc`](archive/1636BA9B-compat.asc) | Compatibility copy without the Kyber/ML-KEM subkeys, for older GnuPG versions. |
 
 ## OpenPGP v6 key
+
+This is a newer OpenPGP key that I plan to make my default key in the near future.
 
 Fingerprint `C1E8235A94BE2427043C08EEF79F9481E44A587ACC5B0D2631BE34C3A8B949BC`. You are free to keep using `0x1636BA9B` as we wait for software support to improve.
 
