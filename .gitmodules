@@ -1,9 +1,9 @@
-[submodule "botan-slhdsa-signing"]
-	path = botan-slhdsa-signing
-	url = https://github.com/mrpg/botan-slhdsa-signing.git
 [submodule "botan-dilithium-signing"]
 	path = archive/botan-dilithium-signing
 	url = https://github.com/mrpg/botan-dilithium-signing.git
 [submodule "openpgpjs"]
 	path = openpgpjs
 	url = https://github.com/openpgpjs/openpgpjs.git
+[submodule "slhdsa-cli"]
+	path = slhdsa-cli
+	url = https://github.com/mrpg/slhdsa-cli.git

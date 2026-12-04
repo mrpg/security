@@ -15,11 +15,11 @@ V6_SUBKEY_FPS=(
 )
 
 # --- Prerequisites ---
-for bin in gpg botan python3; do
+for bin in gpg botan openssl python3; do
     command -v "$bin" >/dev/null 2>&1 || { fail "$bin not in PATH"; exit 1; }
 done
 python3 -I -c "import botan3" 2>/dev/null || { fail "python3-botan not installed"; exit 1; }
-ok "gpg, botan, python3 and python3-botan available"
+ok "gpg, botan, openssl, python3 and python3-botan available"
 
 # --- Submodules ---
 git submodule status --recursive | while read -r line; do
@@ -31,7 +31,7 @@ done || { fail "submodules not fully initialized (run git submodule update --ini
 ok "all submodules initialized"
 
 # --- Required files exist ---
-for f in 1636BA9B.asc 1636BA9B.bin 1636BA9B.asc.botansigh \
+for f in 1636BA9B.asc 1636BA9B.bin 1636BA9B.asc.slhdsa \
          C1E8235A94BE2427.asc verify_v6.py \
          slhdsa-2026.pem slhdsa-2026.pem.sig \
          archive/1636BA9B-compat.asc archive/1636BA9B.asc.botansig \
@@ -111,7 +111,7 @@ for pem in archive/dilithium-2026.pem slhdsa-2026.pem; do
     fi
 done
 
-# --- Botan cross-signatures: PQ keys signed the GnuPG key ---
+# --- Cross-signatures: PQ keys signed the GnuPG key ---
 if botan verify --hash="" archive/dilithium-2026.pem 1636BA9B.asc archive/1636BA9B.asc.botansig 2>/dev/null \
     | grep -q "Signature is valid"; then
     ok "Dilithium signature over 1636BA9B.asc valid"
@@ -119,8 +119,7 @@ else
     fail "Dilithium signature over 1636BA9B.asc INVALID"
 fi
 
-if botan verify --hash="" slhdsa-2026.pem 1636BA9B.asc 1636BA9B.asc.botansigh 2>/dev/null \
-    | grep -q "Signature is valid"; then
+if bash slhdsa-cli/verify.sh -q -p slhdsa-2026.pem 1636BA9B.asc.slhdsa; then
     ok "SLH-DSA signature over 1636BA9B.asc valid"
 else
     fail "SLH-DSA signature over 1636BA9B.asc INVALID"
@@ -135,7 +134,7 @@ else
 fi
 
 # --- Submodule scripts exist and are executable ---
-for sub in archive/botan-dilithium-signing botan-slhdsa-signing; do
+for sub in archive/botan-dilithium-signing slhdsa-cli; do
     for script in genkey.sh sign.sh verify.sh test.sh; do
         if [ -f "$sub/$script" ]; then
             ok "$sub/$script exists"

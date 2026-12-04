@@ -28,13 +28,13 @@ This key is for detached file signatures, not encryption.
 
 | Scheme | Public key | Authentication |
 | --- | --- | --- |
-| SLH-DSA-SHAKE-256s | [`slhdsa-2026.pem`](slhdsa-2026.pem) | GnuPG signature: [`slhdsa-2026.pem.sig`](slhdsa-2026.pem.sig)<br>Signature over the primary GnuPG key: [`1636BA9B.asc.botansigh`](1636BA9B.asc.botansigh) |
+| SLH-DSA-SHAKE-256s | [`slhdsa-2026.pem`](slhdsa-2026.pem) | GnuPG signature: [`slhdsa-2026.pem.sig`](slhdsa-2026.pem.sig)<br>Signature over the primary GnuPG key: [`1636BA9B.asc.slhdsa`](1636BA9B.asc.slhdsa) |
 
 ## Tools
 
 | Directory/file | Purpose |
 | --- | --- |
-| `botan-slhdsa-signing/` | Botan scripts to generate, store, sign with, and verify SLH-DSA keys. Submodule. |
+| `slhdsa-cli/` | Botan scripts to generate, store, sign with, and verify SLH-DSA keys. Submodule. |
 | `openpgpjs/` | OpenPGP.js, used for browser-based message encryption. Submodule. |
 | `check.sh` | Checks prerequisites, file integrity, GPG and Botan signatures, the OpenPGP v6 key, and submodule state, including the archived files. |
 | `verify_v6.py` | Verifies the OpenPGP v6 key: fingerprint, ML-DSA-87+Ed448 self-signatures, and the certification by `0x1636BA9B`. Needs `python3-botan`. |
