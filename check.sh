@@ -34,8 +34,7 @@ ok "all submodules initialized"
 for f in 1636BA9B.asc 1636BA9B.bin 1636BA9B.asc.slhdsa \
          C1E8235A94BE2427.asc verify_v6.py \
          slhdsa-2026.pem slhdsa-2026.pem.sig \
-         archive/1636BA9B-compat.asc archive/1636BA9B.asc.botansig \
-         archive/dilithium-2026.pem archive/dilithium-2026.pem.sig; do
+         archive/1636BA9B-compat.asc; do
     if [ -s "$f" ]; then
         ok "$f exists and non-empty"
     else
@@ -85,40 +84,28 @@ else
     fail "1636BA9B.bin does not match 1636BA9B.asc"
 fi
 
-# --- PEM public keys have valid structure ---
-for pem in archive/dilithium-2026.pem slhdsa-2026.pem; do
-    if head -1 "$pem" | grep -q "BEGIN PUBLIC KEY"; then
-        ok "$pem has PEM public key header"
-    else
-        fail "$pem missing PEM header"
-    fi
-done
+# --- SLH-DSA public key has a PEM header ---
+if head -1 slhdsa-2026.pem | grep -q "BEGIN PUBLIC KEY"; then
+    ok "slhdsa-2026.pem has PEM public key header"
+else
+    fail "slhdsa-2026.pem missing PEM header"
+fi
 
-# --- GPG detached signatures over PEM keys ---
+# --- GPG detached signature over the SLH-DSA public key ---
 _tmpdir=$(mktemp -d)
 trap 'rm -rf "$_tmpdir"' EXIT
 gpg --homedir "$_tmpdir" --no-autostart --import 1636BA9B.asc 2>/dev/null
 
-for pem in archive/dilithium-2026.pem slhdsa-2026.pem; do
-    sig="${pem}.sig"
-    signer=$(gpg --homedir "$_tmpdir" --no-autostart \
-             --status-fd 1 --verify "$sig" "$pem" 2>/dev/null \
-             | awk '/GOODSIG/{found=1} /VALIDSIG/{print $3; exit}')
-    if [ "$signer" = "$FP" ]; then
-        ok "$sig valid GPG signature by $KEYID"
-    else
-        fail "$sig GPG verification failed (signer=$signer)"
-    fi
-done
-
-# --- Cross-signatures: PQ keys signed the GnuPG key ---
-if botan verify --hash="" archive/dilithium-2026.pem 1636BA9B.asc archive/1636BA9B.asc.botansig 2>/dev/null \
-    | grep -q "Signature is valid"; then
-    ok "Dilithium signature over 1636BA9B.asc valid"
+signer=$(gpg --homedir "$_tmpdir" --no-autostart \
+         --status-fd 1 --verify slhdsa-2026.pem.sig slhdsa-2026.pem 2>/dev/null \
+         | awk '/^\[GNUPG:\] VALIDSIG /{print $3; exit}')
+if [ "$signer" = "$FP" ]; then
+    ok "slhdsa-2026.pem.sig valid GPG signature by $KEYID"
 else
-    fail "Dilithium signature over 1636BA9B.asc INVALID"
+    fail "slhdsa-2026.pem.sig GPG verification failed (signer=$signer)"
 fi
 
+# --- SLH-DSA signature over the GnuPG key ---
 if bash slhdsa-cli/verify.sh -q -p slhdsa-2026.pem 1636BA9B.asc.slhdsa; then
     ok "SLH-DSA signature over 1636BA9B.asc valid"
 else
@@ -133,15 +120,13 @@ else
     fail "C1E8235A94BE2427.asc verification failed"
 fi
 
-# --- Submodule scripts exist and are executable ---
-for sub in archive/botan-dilithium-signing slhdsa-cli; do
-    for script in genkey.sh sign.sh verify.sh test.sh; do
-        if [ -f "$sub/$script" ]; then
-            ok "$sub/$script exists"
-        else
-            fail "$sub/$script missing"
-        fi
-    done
+# --- Submodule files exist ---
+for script in slhdsa-cli/{genkey,sign,verify,test}.sh; do
+    if [ -f "$script" ]; then
+        ok "$script exists"
+    else
+        fail "$script missing"
+    fi
 done
 if [ -d openpgpjs/src ]; then
     ok "openpgpjs/src present"

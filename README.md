@@ -38,7 +38,7 @@ This key is for detached file signatures, not encryption.
 | --- | --- |
 | `slhdsa-cli/` | Botan scripts to generate, store, sign with, and verify SLH-DSA keys. Submodule. |
 | `openpgpjs/` | OpenPGP.js, used for browser-based message encryption. Submodule. |
-| `check.sh` | Checks prerequisites, file integrity, GPG and Botan signatures, the OpenPGP v6 key, and submodule state, including the archived files. |
+| `check.sh` | Checks prerequisites, file integrity, GPG and Botan signatures, the OpenPGP v6 key, and submodule state. |
 | `verify_v6.py` | Verifies the OpenPGP v6 key: fingerprint, ML-DSA-87+Ed448 self-signatures, and the certification by `0x1636BA9B`. Needs `python3-botan`. |
 
 ## Archive
@@ -48,10 +48,6 @@ This key is for detached file signatures, not encryption.
 | File/directory | Contents |
 | --- | --- |
 | [`archive/1636BA9B-compat.asc`](archive/1636BA9B-compat.asc) | Compatibility copy of `0x1636BA9B` without the Kyber/ML-KEM subkeys, for older GnuPG versions. |
-| [`archive/dilithium-2026.pem`](archive/dilithium-2026.pem) | Dilithium-8x7-r3 (round 3) public key for detached file signatures. Superseded by SLH-DSA. |
-| [`archive/dilithium-2026.pem.sig`](archive/dilithium-2026.pem.sig) | GnuPG signature over the Dilithium public key. |
-| [`archive/1636BA9B.asc.botansig`](archive/1636BA9B.asc.botansig) | Dilithium signature over the primary GnuPG key. |
-| `archive/botan-dilithium-signing/` | Botan scripts to generate, store, sign with, and verify Dilithium keys. Submodule. |
 
 ## Retired keys
 

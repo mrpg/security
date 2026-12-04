@@ -1,6 +1,3 @@
-[submodule "botan-dilithium-signing"]
-	path = archive/botan-dilithium-signing
-	url = https://github.com/mrpg/botan-dilithium-signing.git
 [submodule "openpgpjs"]
 	path = openpgpjs
 	url = https://github.com/openpgpjs/openpgpjs.git
