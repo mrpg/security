@@ -2,7 +2,9 @@
 
 This repository contains _Dr_ Max Grossmann’s public keys and references to some supporting tools.
 
-Please see [my main security page](https://max.pm/security/) for more information.
+Please see [my main security page](https://max.pm/security/) for additional information.
+
+(Note that every commit in this repository is itself supposed to be signed by one of the OpenPGP keys below.)
 
 ## OpenPGP key
 
@@ -33,10 +35,11 @@ This key is for detached file signatures, not encryption.
 | --- | --- | --- |
 | SLH-DSA-SHAKE-256s | [`slhdsa-2026.pem`](slhdsa-2026.pem) | GnuPG signature: [`slhdsa-2026.pem.sig`](slhdsa-2026.pem.sig)<br>Signature over the primary GnuPG key: [`1636BA9B.asc.slhdsa`](1636BA9B.asc.slhdsa) |
 
-## Tools
+## Tools and miscellaneous files
 
 | Directory/file | Purpose |
 | --- | --- |
+| `signal.txt` | Signal fingerprint |
 | `slhdsa-cli/` | Botan scripts to generate, store, sign with, and verify SLH-DSA keys. Submodule. |
 | `openpgpjs/` | OpenPGP.js, used for browser-based message encryption. Submodule. |
 | `check.sh` | Checks prerequisites, file integrity, GPG and Botan signatures, the OpenPGP v6 key, and submodule state. |
