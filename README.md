@@ -1,10 +1,10 @@
 # Security
 
-This repository contains _Dr_ Max Grossmann’s public keys and references to some supporting tools.
+This repository contains _Dr_ Max Grossmann’s public keys and some supporting tools.
 
 Please see [my main security page](https://max.pm/security/) for additional information.
 
-(Note that every commit in this repository is itself supposed to be signed by one of the OpenPGP keys below.)
+Every commit in this repository is supposed to be signed by one of the OpenPGP keys below.
 
 ## OpenPGP key
 
@@ -12,57 +12,59 @@ Key ID `0x1636BA9B`. Fingerprint `A09A92FC5015EE861A7098511999861C1636BA9B`.
 
 | File | Contents |
 | --- | --- |
-| [`1636BA9B.asc`](1636BA9B.asc) | Primary public key: Ed25519 signing, with Cv25519 and Kyber/ML-KEM encryption subkeys. |
-| [`1636BA9B.bin`](1636BA9B.bin) | Binary form of the primary public key. |
-| [`archive/1636BA9B-compat.asc`](archive/1636BA9B-compat.asc) | Compatibility copy without the Kyber/ML-KEM subkeys, for older GnuPG versions. |
+| [`1636BA9B.asc`](1636BA9B.asc) | Public key: Ed25519 primary key for certification and signing, with three encryption subkeys: Cv25519, ML-KEM-768+X25519 ([RFC 9980](https://www.rfc-editor.org/rfc/rfc9980)) and ML-KEM-1024+X448 (GnuPG’s Kyber format). |
+| [`1636BA9B.bin`](1636BA9B.bin) | The same key in binary form. |
+| [`1636BA9B.asc.slhdsa`](1636BA9B.asc.slhdsa) | [SLH-DSA signature](#slh-dsa-signing-key) over `1636BA9B.asc`. |
+| [`archive/1636BA9B-compat.asc`](archive/1636BA9B-compat.asc) | Compatibility copy without the two post-quantum subkeys, for older GnuPG versions. |
 
 ## OpenPGP v6 key
 
-This is a newer OpenPGP key that I plan to make my default key in the near future.
+I plan to make this newer key my default soon. Until software support improves, you can keep using `0x1636BA9B`.
 
-Fingerprint `C1E8235A94BE2427043C08EEF79F9481E44A587ACC5B0D2631BE34C3A8B949BC`. You are free to keep using `0x1636BA9B` as we wait for software support to improve.
+Fingerprint `C1E8235A94BE2427043C08EEF79F9481E44A587ACC5B0D2631BE34C3A8B949BC`.
 
 | File | Contents |
 | --- | --- |
-| [`C1E8235A94BE2427.asc`](C1E8235A94BE2427.asc) | RFC 9580 v6 public key with RFC 9980 post-quantum hybrid algorithms: ML-DSA-87+Ed448 primary key (certification only), ML-DSA-87+Ed448 signing and authentication subkeys, and an ML-KEM-1024+X448 encryption subkey. The user ID is certified by `0x1636BA9B`. |
-| [`C1E8235A94BE2427.asc.slhdsa`](C1E8235A94BE2427.asc.slhdsa) | Detached SLH-DSA-SHAKE-256s signature over the armored v6 public key, verifiable with [`slhdsa-2026.pem`](slhdsa-2026.pem). |
+| [`C1E8235A94BE2427.asc`](C1E8235A94BE2427.asc) | [RFC 9580](https://www.rfc-editor.org/rfc/rfc9580) v6 public key with RFC 9980 post-quantum hybrid algorithms: ML-DSA-87+Ed448 primary key (certification only), ML-DSA-87+Ed448 signing and authentication subkeys, and an ML-KEM-1024+X448 encryption subkey. The user ID is certified by `0x1636BA9B`. |
+| [`C1E8235A94BE2427.asc.slhdsa`](C1E8235A94BE2427.asc.slhdsa) | [SLH-DSA signature](#slh-dsa-signing-key) over `C1E8235A94BE2427.asc`. |
 
-## Post-quantum signatures
+## SLH-DSA signing key
 
-This key is for detached file signatures, not encryption.
+I sign software releases and other files with SLH-DSA-SHAKE-256s ([FIPS 205](https://csrc.nist.gov/pubs/fips/205/final)), a hash-based post-quantum signature scheme. The signature for `FILE` is the detached file `FILE.slhdsa`.
 
-| Scheme | Public key | Authentication |
-| --- | --- | --- |
-| SLH-DSA-SHAKE-256s | [`slhdsa-2026.pem`](slhdsa-2026.pem) | GnuPG signature: [`slhdsa-2026.pem.sig`](slhdsa-2026.pem.sig)<br>Signature over the primary GnuPG key: [`1636BA9B.asc.slhdsa`](1636BA9B.asc.slhdsa) |
+`0x1636BA9B` signed the public key [`slhdsa-2026.pem`](slhdsa-2026.pem) in [`slhdsa-2026.pem.sig`](slhdsa-2026.pem.sig). Confirm the OpenPGP key’s full fingerprint `A09A92FC5015EE861A7098511999861C1636BA9B` through an independent source you trust.
+
+```sh
+gpg --import 1636BA9B.asc
+gpg --verify slhdsa-2026.pem.sig slhdsa-2026.pem
+```
+
+Once GnuPG reports a good signature from that fingerprint, verify files with OpenSSL 3.5 or newer.
+
+```sh
+openssl pkeyutl -verify -pubin -inkey slhdsa-2026.pem -in FILE -sigfile FILE.slhdsa
+```
 
 ## Tools and miscellaneous files
 
 | Directory/file | Purpose |
 | --- | --- |
-| `signal.txt` | Signal fingerprint |
-| `slhdsa-cli/` | Botan scripts to generate, store, sign with, and verify SLH-DSA keys. Submodule. |
-| `openpgpjs/` | OpenPGP.js, used for browser-based message encryption. Submodule. |
-| `check.sh` | Checks prerequisites, file integrity, GPG and Botan signatures, the OpenPGP v6 key, and submodule state. |
-| `verify_v6.py` | Verifies the OpenPGP v6 key: fingerprint, ML-DSA-87+Ed448 self-signatures, and the certification by `0x1636BA9B`. Needs `python3-botan`. |
-
-## Archive
-
-[`archive/`](archive/) holds older material that I keep for reference and for verifying existing signatures. If possible, please use the keys and tools above instead.
-
-| File/directory | Contents |
-| --- | --- |
-| [`archive/1636BA9B-compat.asc`](archive/1636BA9B-compat.asc) | Compatibility copy of `0x1636BA9B` without the Kyber/ML-KEM subkeys, for older GnuPG versions. |
+| `check.sh` | Checks every key and signature file above, and that the submodules are at their recorded commits. Needs Git, GnuPG, OpenSSL 3.5+, Python 3.11+ and `python3-botan`. |
+| `verify_v6.py` | Verifies the v6 key for `check.sh`. |
+| `slhdsa-cli/` | [OpenSSL scripts](https://github.com/mrpg/slhdsa-cli) to generate SLH-DSA keys and to sign and verify files. Submodule. |
+| `openpgpjs/` | OpenPGP.js, used for [browser-based message encryption](https://max.pm/contact/#encrypt). Submodule. |
+| `signal.txt` | My half of the Signal safety number: it appears in the safety number of every chat with me. |
 
 ## Retired keys
 
 The following keys are retired and must not be used. Their secret keys are no longer available.
 
-1. `8821A8E3203B685B9DB62F993DC851A4538AC884`, a RSA-12288 key created 2013-09-06
-2. `E23B09EE06054227C3CE0A8E0004E15C4E12BF79`, a RSA-4096 key created 2014-04-25
+1. `8821A8E3203B685B9DB62F993DC851A4538AC884`, an RSA-12288 key created 2013-09-06
+2. `E23B09EE06054227C3CE0A8E0004E15C4E12BF79`, an RSA-4096 key created 2014-04-25
 
 Copies of these public keys are not provided, since they are obsolete. Some keyservers may show the second key as revoked in 2017. This is only due to the way revocation certificates work with OpenPGP; the revocation was only submitted in 2026. There is no indication of compromise.
 
-*Note*: Upon request I am able to prove that `8821A8E3203B685B9DB62F993DC851A4538AC884` signed `E23B09EE06054227C3CE0A8E0004E15C4E12BF79`, which signed `A09A92FC5015EE861A7098511999861C1636BA9B`, which in turn signed `C1E8235A94BE2427043C08EEF79F9481E44A587ACC5B0D2631BE34C3A8B949BC`, the most recent OpenPGP v6 key. Therefore, there is an unbroken chain of trust going back to 2013.
+*Note*: Upon request I can prove an unbroken chain of certifications going back to 2013: the RSA-12288 key signed the RSA-4096 key, which signed `0x1636BA9B`, which in turn signed the OpenPGP v6 key. The last two certifications are included in the key files above.
 
 ## License
 
