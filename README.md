@@ -62,9 +62,9 @@ The following keys are retired and must not be used. Their secret keys are no lo
 1. `8821A8E3203B685B9DB62F993DC851A4538AC884`, an RSA-12288 key created 2013-09-06
 2. `E23B09EE06054227C3CE0A8E0004E15C4E12BF79`, an RSA-4096 key created 2014-04-25
 
-Copies of these public keys are not provided, since they are obsolete. Some keyservers may show the second key as revoked in 2017. This is only due to the way revocation certificates work with OpenPGP; the revocation was only submitted in 2026. There is no indication of compromise.
+Copies of these public keys are not provided, since they are obsolete. The second key’s revocation is dated 2017-12-17, when the certificate was created, but was only published in 2026. There is no indication of compromise.
 
-*Note*: Upon request I can prove an unbroken chain of certifications going back to 2013: the RSA-12288 key signed the RSA-4096 key, which signed `0x1636BA9B`, which in turn signed the OpenPGP v6 key. The last two certifications are included in the key files above.
+*Note*: Upon request I can prove an unbroken chain of certifications going back to 2013: the RSA-12288 key signed the RSA-4096 key, which signed `0x1636BA9B`, which in turn signed the OpenPGP v6 key. The last two certifications are included in the key files above. All of them verify, but current OpenPGP software rejects the chain: the 2014 certifications use SHA-1, and the RSA-4096 key is revoked.
 
 ## License
 
