@@ -8,7 +8,7 @@ fail() { FAIL=$((FAIL+1)); echo "FAIL: $1" >&2; }
 
 FP="A09A92FC5015EE861A7098511999861C1636BA9B"
 KEYID="1636BA9B"
-SUBKEY_FPS=(  # in file order, as GnuPG 2.4 lists them
+SUBKEY_FPS=(  # any order: check_fprs ignores the order of subkeys
     "80C4E4373944EDEAAA6DCBCA7B312E22E6CDC12E"                         # Cv25519
     "8BE836ECC696F92C7536556FA61BE434B3F51C9F"                         # ML-KEM-768+X25519
     "21481439D97CF3ACC4F1FD1778605C98A0CA12C262A2654EC8C8CCE24FDC6D94" # ML-KEM-1024+X448, v5
@@ -54,13 +54,22 @@ for f in 1636BA9B.asc 1636BA9B.bin 1636BA9B.asc.slhdsa \
 done
 
 # --- OpenPGP key and compat copy: primary key and subkeys ---
-check_fprs() {  # FILE DESCRIPTION EXPECTED_FINGERPRINT...
+# Print the first line (the primary key) unchanged and sort the rest (the
+# subkeys): the order of subkeys in a certificate carries no meaning, and
+# GnuPG may write them in a different order when it re-signs or merges a key.
+primary_then_sorted() {
+    local first
+    IFS= read -r first || return 1
+    printf '%s\n' "$first"
+    LC_ALL=C sort
+}
+check_fprs() {  # FILE DESCRIPTION PRIMARY_FINGERPRINT [SUBKEY_FINGERPRINT...]
     local file=$1 desc=$2 got
     shift 2
     if got=$(gpg --no-autostart --with-colons --with-subkey-fingerprint \
                  --import-options show-only --import "$file" 2>/dev/null \
-             | awk -F: '/^fpr:/{print $10}') &&
-       [ "$got" = "$(printf '%s\n' "$@")" ]; then
+             | awk -F: '/^fpr:/{print $10}' | primary_then_sorted) &&
+       [ "$got" = "$(printf '%s\n' "$@" | primary_then_sorted)" ]; then
         ok "$file has $desc"
     else
         fail "$file does not have exactly $desc; got:"$'\n'"$got"
